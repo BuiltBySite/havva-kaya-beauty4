@@ -480,16 +480,30 @@ nav.top a:hover{background:var(--wine)}nav.top a.on{color:#fff;box-shadow:inset 
 
 <!-- ============ SANAT GÜNLÜĞÜM ============ -->
 <style>
-.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
-.posts article .ph{aspect-ratio:16/10;margin-bottom:14px}
-.posts .d{font-size:13px;color:var(--gold)}
-.posts h3{margin:.2em 0 .3em}.posts p{color:var(--mute);font-size:15.5px}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+.post{display:flex;flex-direction:column;padding:0;text-align:left;border:1px solid var(--line);background:rgba(14,14,14,.6);color:var(--ink);cursor:pointer;overflow:hidden;transition:border-color .3s}
+.post:hover{border-color:#fff}
+.post img{display:block;width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:50% 30%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.post:hover img{transform:scale(1.04)}
+.post .pt{display:flex;flex-direction:column;gap:8px;padding:20px 22px 22px}
+.post b{font:400 clamp(26px,2.4vw,30px)/1.1 "Cormorant Garamond",serif}
+.post em{font:italic 400 19px "Cormorant Garamond",serif;color:var(--rose)}
+.post .ex{color:var(--mute);font:300 15.5px/1.6 Lato,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post .more{font-size:14px;color:var(--rose);margin-top:4px}
+.reader{position:fixed;inset:0 0 0 auto;z-index:60;width:min(860px,100%);background:#0f0f0f;transform:translateX(102%);transition:transform .55s cubic-bezier(.7,0,.2,1);overflow:auto;box-shadow:-20px 0 60px rgba(0,0,0,.6)}
+.reader.on{transform:none}
+.reader .x{position:sticky;top:14px;float:right;margin:14px 14px 0 0;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.6);color:var(--ink);cursor:pointer}.reader .x svg{width:24px}
+.reader .ri{background:#000;line-height:0;margin-top:-60px}.reader .ri img{width:100%;max-height:78vh;object-fit:contain}
+.reader .rb{max-width:680px;margin:0 auto;padding:36px clamp(20px,5vw,40px) 60px;font-size:17.5px;line-height:1.8}
+.reader h2{font:300 clamp(36px,5vw,54px)/1.05 "Cormorant Garamond",serif;margin:0 0 .2em}
+.reader .rs{font:italic 400 clamp(20px,2.2vw,26px) "Cormorant Garamond",serif;color:var(--rose);margin:0 0 1.4em}
+.reader .rq{font:italic 400 clamp(23px,2.6vw,30px)/1.35 "Cormorant Garamond",serif;color:#fff;border-left:1px solid var(--rose);padding-left:20px;margin:1.6em 0 .6em}
+.reader .rsig{font:italic 400 24px "Cormorant Garamond",serif;color:var(--mute)}
 </style>
 <section class="page" id="p-gunluk">
- <div class="ptop"><svg class="torn" data-torn viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"></svg><div class="wrap"><span class="k">Sanat Günlüğüm</span><h1>Atölyeden notlar</h1></div></div>
+ <div class="ptop"><svg class="torn" data-torn viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"></svg><div class="wrap"><span class="k">Sanat Günlüğüm</span><h1>Kâğıttan tene uzanan notlar</h1></div></div>
  <div class="sect"><div class="wrap">
   <div class="posts" id="posts"></div>
-  <p class="small">Örnek yazılar: günlük içerikleri Havva Hanım tarafından eklenecek.</p>
  </div></div>
 </section>
 
@@ -621,6 +635,12 @@ details p{color:var(--mute);margin:0 0 16px}
  </div>
 </aside>
 
+<aside class="reader" id="reader" aria-hidden="true" role="dialog" aria-labelledby="rTitle">
+ <button class="x" id="closeReader" aria-label="Kapat"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+ <div class="ri"><img id="rImg" alt=""></div>
+ <article class="rb"><h2 id="rTitle"></h2><p class="rs" id="rSub"></p><div id="rBody"></div><p style="margin-top:2em"><button class="btn ghost" type="button" id="rBack">Günlüğe dön</button></p></article>
+</aside>
+
 <script>
 {
 /* ======= AYARLAR: iletişim bilgileri gelince buraya yazın ======= */
@@ -659,7 +679,7 @@ const GC=[{"t": "Anatomi Defterim", "s": "Yüz, Kaş, Göz ve Dudak Üzerine San
 
 const EV=[["Havva Kaya","Anatomi ve Çizgi Atölyesi","Yüz oranlarını, ışık ve gölgeyi kâğıt üzerinde keşfetmeye davet eden bir çizim atölyesi."],["Havva Kaya & Parla Saniye Talaslı","Görünen ve Görünmeyen","Resim ve yazının bir arada kullanıldığı, içsel yolculuğa odaklanan ortak atölye."],["Parla Saniye Talaslı","Nefes ve Somatik Dans","Beden farkındalığını nefes ve hareketle derinleştiren grup çalışması."],["Parla Saniye Talaslı","Yoga Buluşması","Bedeni ve zihni dinlendiren, her seviyeye uygun yoga pratiği."]];
 
-const PO=[["Eskiz defterimden","Bir kaşın altın oranı","Kaş tasarımına başlamadan önce defterime çizdiğim ölçülerin hikâyesi."],["Atölyeden","Rönesans’tan bugüne anatomi","Eski ustaların anatomi çizimlerinin bugün uygulamalarıma nasıl yön verdiği üzerine."],["Tuvalden","Görünmeyenin izleri","Son yağlı boya çalışmamın arkasındaki duygu ve süreç."]];
+const PO=[{"t": "Bir Çizginin Altın Oranı", "s": "", "img": "gunluk-1", "p": ["Çocukken ne zaman birilerine ya da hayata küssem, kâğıdın başına otururdum. Söyleyemediklerimi çizer, kelimelere dökemediklerimi çizgilerin arasına bırakırdım.", "O zamanlar bilmiyordum; bir gün o çizgilerin mesleğimin ve sanat anlayışımın temelini oluşturacağını.", "Kalıcı makyajla tanıştığımda, çocukluğumdan beri taşıdığım çizim tutkusu yeniden hayatımın merkezine yerleşti. Ancak bu kez önümde yalnızca bir kâğıt değil, kendine özgü anatomisi ve ifadesiyle insan yüzü vardı.", "Altın oran üzerine çalıştıkça güzelliğin yalnızca ölçülerden ibaret olmadığını fark ettim. Matematik bana oranları, anatomi biçimleri, sanat ise bütün bunları nasıl yorumlayacağımı öğretti.", "Bir kaşın kavisi, bir gözün ifadesi, bir dudağın doğal sınırları… Her biri benim için ayrı bir çizim ve tasarım araştırmasına dönüştü.", "Zamanla kaş almakla kaş tasarlamak, kalıcı makyaj yapmakla sanatsal bir uygulama gerçekleştirmek arasındaki farkı daha derinden anlamaya başladım.", "Bugün eskiz defterime döndüğümde, aslında çocukluğumda bıraktığım yerden devam ettiğimi hissediyorum. Değişen yalnızca çizgilerimin hayat bulduğu yüzey.", "Şimdi çizgiyi, anatomiyi ve estetiği aynı sanat anlayışında buluşturduğum yeni bir yolculuktayım."], "q": "Benim sanatım kâğıtta başlar, tende hayat bulur."}, {"t": "Rönesans’tan Bugüne", "s": "Biçimin ve Duygunun İzinde", "img": "gunluk-2", "p": ["Henüz 13–14 yaşlarındaydım. Vatan Gazetesi’nin kuponlarını biriktirerek Rönesans ve Romantizm sanat kitaplarını almıştım.", "O yaşlarda beni bu kitaplara çeken şeyin ne olduğunu tam olarak bilmiyordum. İnsan yüzleri, portreler, bakışlar, gölgeler ve çizgilerin taşıdığı anlamlar beni büyülüyordu.", "Yıllar sonra aynı kitapları yeniden elime aldığımda, çocukluğumdaki merakın bugünkü sanat anlayışımla nasıl buluştuğunu fark ettim.", "Rönesans’ta insan anatomisine, matematiksel oranlara, biçime ve doğanın inceliklerine duyulan hayranlığı; Romantizm’de ise insanın duygularını, iç dünyasını ve görünmeyen hikâyelerini buluyorum.", "Bugün yüz anatomisi, altın oran, kaş, göz ve dudak tasarımları üzerine çalışırken bu iki sanat anlayışından besleniyorum.", "Birinde insanın görünen gerçekliğini, diğerinde görünmeyen dünyasını keşfediyorum.", "Belki de yıllar önce biriktirdiğim o küçük gazete kuponları, bugün geliştirmekte olduğum Holistik Realizm sanat anlayışının ilk tohumlarıydı.", "O gün sanat kitaplarının sayfalarını çeviren küçük kız, bugün kendi anatomi defterinin sayfalarını oluşturuyor."], "q": "Yıllar değişti, çizgiler gelişti; fakat sanatın insana duyduğu merak hiç değişmedi."}, {"t": "Görünmeyenin İzleri", "s": "Bilinçaltıyla Tanışma Hikâyem", "img": "gunluk-3", "p": ["Bazı karşılaşmaların hayatımızdaki gerçek anlamını ancak yıllar sonra keşfederiz.", "Henüz 13–14 yaşlarındaydım. Vatan Gazetesi’nin kuponlarını biriktirerek aldığım sanat kitaplarının sayfaları arasında kendime ait bir dünya keşfediyordum. Rönesans’ın insan anatomisine duyduğu hayranlık, Romantizm’in duygulara kazandırdığı derinlik ve Salvador Dalí’nin gerçekliğin sınırlarını aşan eserleri beni büyülüyordu.", "Özellikle Dalí’nin eriyen saatleri, rüyalarından ve bilinçaltından beslenen imgeleri hafızamda derin izler bırakmıştı. O yaşlarda bu eserlerin beni neden bu kadar etkilediğini henüz bilmiyordum. Bugün ise onlara baktığımda zamanı, uyanışı, insanın eski benliğini geride bırakmasını ve kendi gerçekliğini keşfetmesini görüyorum.", "Salvador Dalí ile aynı gün, 11 Mayıs’ta doğmuş olmam ve onun hayata veda ettiği 1989 yılında dünyaya gelmem, benim için yıllar içerisinde anlam kazanan sembolik bir tesadüfe dönüştü.", "Ancak kendi iç dünyamla asıl karşılaşmam, 2022 yılında hayatımın en derin kayıplarından birini yaşamamla başladı.", "Annemi hiç beklemediğimiz bir anda, geçirdiği kalp krizi sonucunda kaybettim. Beş kardeştik; aynı kaybın acısını yaşıyor olsak da her birimizin yasla baş etme biçimi farklıydı. Ben, bu ani vedanın bıraktığı boşluğu anlamlandırmakta ve hayatıma devam etmekte zorlanıyordum.", "Kaybımdan yaklaşık bir buçuk ay sonra profesyonel desteğe ihtiyaç duyduğumu fark ettim. O dönemde öncelikli arayışım, duygularımı konuşarak ifade edebileceğim, mümkünse ilaç kullanmadan bu süreci atlatmama destek olabilecek bir psikolog bulmaktı.", "Tam da bu arayış içerisindeyken yollarım Parla Saniye Talaslı ile kesişti.", "Bilinçaltıyla tanışma hikâyem böyle başladı.", "Zaman içerisinde yaşadığım dost kayıpları, geçmişten taşıdığım duygular, aile köklerim ve ata karması üzerine aldığım seanslar, kendi iç dünyama farklı bir bakış açısıyla yaklaşmama vesile oldu. Kendimi tanıdıkça yalnızca geçmişime değil, bugünüme ve geleceğime bakışım da değişmeye başladı.", "Kendi yas sürecimde psikiyatrik ilaç kullanmadan zamanla toparlandım. Bu, benim kişisel deneyimimdi. Her insanın yaşadığı sürecin, ihtiyaçlarının ve destek biçiminin kendine özgü olduğunun bilincindeyim.", "Bu yolculuğun hayatıma kattığı farkındalık, zamanla başka insanların da kendilerini keşfetmelerine alan açma isteğine dönüştü. Çünkü insanın kendi iç dünyasına yönelmesi için mutlaka bir kayıp yaşaması ya da hayatının bir kırılma noktasına gelmesi gerekmiyordu.", "Parla Saniye Talaslı ile yollarımızın bir iş birliğine dönüşmesi, tam da bu düşünceden doğdu.", "Bugün geriye dönüp baktığımda, 14 yaşındayken Salvador Dalí’nin eserlerinde beni etkileyen o görünmeyen dünyanın, yıllar sonra kendi sanat yolculuğumda yeniden karşıma çıktığını fark ediyorum.", "Dalí, kendi rüyalarından ve bilinçaltından beslenen imgeleri resme dönüştürüyordu. Ben ise insanın iç dünyasını; duygularını, hatıralarını, korkularını, özlemlerini ve benimle paylaşmayı seçtiği hikâyelerini karakalem aracılığıyla sanatsal bir ifadeye dönüştürmeyi amaçlıyorum.", "Yıllarca insanın görünen güzelliği üzerine çalıştım. Şimdi ise görünmeyen dünyasına da çizgilerimle dokunmak istiyorum.", "Rönesans’tan anatomiyi, Romantizm’den duygunun derinliğini, Sürrealizm’den görünmeyeni resmetme cesaretini alarak kendi sanat felsefemi, Holistik Realizm’i şekillendiriyorum.", "Bugün Parla Saniye Talaslı ile aynı çatı altında buluşan iki farklı sanatın ardında, bütün bu yaşanmışlıklar var. O, kelimelerle insanın iç dünyasına eşlik ederken ben, çizgilerimle o dünyanın sanatsal ifadesini oluşturmayı amaçlıyorum.", "Çünkü bir insanın portresi yalnızca yüz hatlarından ibaret değildir. Yaşadıkları, kaybettikleri, özledikleri, sustukları ve içinde taşıdığı hikâyeler de o portrenin bir parçasıdır.", "Bazen bir çizgi, kelimelere dökülemeyen bir duygunun ifadesi olur. Bazen bir resim, insanın kendi hikâyesine başka bir gözle bakmasına vesile olur."], "q": "Benim sanatım, insanın görünen yüzüyle görünmeyen hikâyesinin buluştuğu yerde başlar."}];
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -671,7 +691,11 @@ $$('[data-principles]').forEach(el=>el.innerHTML=PR.map(p=>`<li><b>${p[0]}</b><p
 const gcov=c=>c.img?`<img class="gcov" src="${c.img}" alt="${c.t}" loading="lazy">`:`<div class="ph"><span>${c.t}</span></div>`;
 $$('[data-galcats]').forEach(el=>el.innerHTML=GC.map((c,i)=>`<a href="#galeri" data-gcat="${i}">${gcov(c)}<h3>${c.t}</h3><p>${c.s}</p></a>`).join(''));
 $('#events').innerHTML=EV.map(e=>`<article><div class="ph"><span>Etkinlik görseli</span></div><div><div class="who">${e[0]}</div><h3>${e[1]}</h3><p>${e[2]}</p></div><a class="btn ghost" href="#iletisim">Tarihler yakında</a></article>`).join('');
-$('#posts').innerHTML=PO.map(p=>`<article><div class="ph"><span>${p[0]}</span></div><div class="d">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p></article>`).join('');
+$('#posts').innerHTML=PO.map((p,i)=>`<button class="post" data-post="${i}"><img src="img/${p.img}-t.jpg" alt="${p.t}" loading="lazy"><span class="pt"><b>${p.t}</b>${p.s?`<em>${p.s}</em>`:''}<span class="ex">${p.p[0]}</span><span class="more">Yazının devamı →</span></span></button>`).join('');
+const rd=$('#reader');
+function openPost(i){const p=PO[i];$('#rImg').src='img/'+p.img+'.jpg';$('#rImg').alt=p.t;$('#rTitle').textContent=p.t;$('#rSub').textContent=p.s;$('#rSub').hidden=!p.s;$('#rBody').innerHTML=p.p.map(x=>`<p>${x}</p>`).join('')+`<p class="rq">${p.q}</p><p class="rsig">Havva Kaya</p>`;rd.scrollTop=0;veil.classList.add('on');rd.classList.add('on');rd.setAttribute('aria-hidden','false');$('#closeReader').focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-post]');if(b)openPost(+b.dataset.post)});
+$('#closeReader').addEventListener('click',closeAll);$("#rBack").addEventListener("click",closeAll);
 $('#sideLinks').innerHTML=PAGES.map(p=>`<li><a href="#${p[0]}" data-r="${p[0]}">${p[1]}</a></li>`).join('');
 $('#footA').innerHTML=PAGES.slice(1).map(p=>`<li><a href="#${p[0]}">${p[1]}</a></li>`).join('');
 $('#footB').innerHTML=S.map(s=>`<li><a href="#uygulamalar" data-svc="${s.id}">${s.r}</a></li>`).join('');
@@ -710,7 +734,7 @@ addEventListener('hashchange',route);
 
 // menus
 const veil=$('#veil'),side=$('#side'),drawer=$('#drawer');
-function closeAll(){[veil,side,drawer].forEach(x=>x.classList.remove('on'));side.setAttribute('aria-hidden','true');drawer.setAttribute('aria-hidden','true');$('#openMenu').setAttribute('aria-expanded','false')}
+function closeAll(){[veil,side,drawer,document.getElementById('reader')].forEach(x=>x.classList.remove('on'));side.setAttribute('aria-hidden','true');drawer.setAttribute('aria-hidden','true');$('#openMenu').setAttribute('aria-expanded','false')}
 $('#openMenu').addEventListener('click',()=>{veil.classList.add('on');side.classList.add('on');side.setAttribute('aria-hidden','false');$('#openMenu').setAttribute('aria-expanded','true');$('#closeMenu').focus()});
 $('#closeMenu').addEventListener('click',closeAll);$('#closeDrawer').addEventListener('click',closeAll);veil.addEventListener('click',closeAll);
 addEventListener('keydown',e=>{if(e.key=='Escape')closeAll()});
